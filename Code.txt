@@ -1,0 +1,13 @@
+public static String generateCode(int year) {
+    String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    int[] keys = {2, 15, 20, 5, 32, 13, 35};
+
+    StringBuilder result = new StringBuilder();
+
+    for (int key : keys) {
+        int index = Math.floorMod(year + key, 36);
+        result.append(alphabet.charAt(index));
+    }
+
+    return result.toString();
+}
